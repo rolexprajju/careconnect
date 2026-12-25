@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block title %}{{ code }} | CareConnect{% endblock %}{% block content %}<div class="auth-card"><p class="eyebrow">ERROR {{ code }}</p><h1>Something went wrong</h1><p>{{ message }}</p><a class="button" href="{{ url_for('index') }}">Return home</a></div>{% endblock %}

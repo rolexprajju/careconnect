@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}CareConnect{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><header class="topbar"><a class="brand" href="{{ url_for('index') }}"><span class="brand-icon">✚</span> CareConnect</a>
+<nav><a href="{{ url_for('index') }}">Find Doctors</a><a href="{{ url_for('about') }}">About</a>
+{% if current_role == 'admin' %}<a href="{{ url_for('admin_dashboard') }}">Admin Dashboard</a>
+{% elif current_role == 'doctor' %}<a href="{{ url_for('doctor_dashboard') }}">Doctor Dashboard</a>
+{% elif current_role == 'patient' %}<a href="{{ url_for('patient_dashboard') }}">My Dashboard</a>{% endif %}
+{% if current_user %}<span class="nav-user">{{ current_user }}</span><a href="{{ url_for('logout') }}">Logout</a>
+{% else %}<a href="{{ url_for('login') }}">Login</a><a href="{{ url_for('register') }}">Patient Register</a>{% endif %}
+</nav></header><main class="container">
+{% with messages = get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}</main>
+<footer>CareConnect · Healthcare access made simpler <span>Educational demo project</span></footer></body></html>

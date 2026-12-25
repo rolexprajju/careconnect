@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Request Submitted | CareConnect{% endblock %}
+{% block content %}
+<section class="confirmation">
+ <div class="success-icon">✓</div><p class="eyebrow">REQUEST RECEIVED</p><h1>Thank you, {{ appointment.patient_name }}!</h1>
+ <p>Your appointment request has been saved successfully.</p>
+ <div class="receipt"><div><small>Request ID</small><b>#CC{{ "%04d"|format(appointment.id) }}</b></div><div><small>Doctor</small><b>{{ appointment.doctor_name }} · {{ appointment.specialty }}</b></div><div><small>Date & time</small><b>{{ appointment.appointment_date }} at {{ appointment.appointment_time }}</b></div><div><small>Service</small><b>{{ appointment.service_type }}</b></div><div><small>Consultation fee</small><b>₹{{ appointment.fee }}</b></div><div><small>Status</small><b class="status">{{ appointment.status }}</b></div></div>
+ <p class="fine">This is a request, not a confirmed appointment. A real service would need a verified clinic workflow to confirm availability and payment.</p>
+ <a class="button" href="{{ url_for('index') }}">Find another doctor</a> <a class="button secondary" href="{{ url_for('appointments') }}">View requests</a>
+</section>
+{% endblock %}

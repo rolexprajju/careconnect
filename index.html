@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Find Doctors | CareConnect{% endblock %}
+{% block content %}
+<section class="hero">
+ <div><p class="eyebrow">CARE THAT COMES CLOSER</p><h1>Healthcare, made <em>convenient.</em></h1>
+ <p class="hero-copy">Find trusted doctors, compare consultation fees and request an online consultation or a home visit.</p>
+ <a class="button light" href="#doctors">Explore doctors ↓</a></div>
+ <div class="hero-art"><div class="cross">✚</div><div class="hero-note"><b>Care, your way</b><br><small>Online · Home visits · Appointments</small></div></div>
+</section>
+<section class="features">
+ <div><span>⌕</span><b>Find a specialist</b><small>Browse doctors by name or speciality.</small></div>
+ <div><span>₹</span><b>Know the fees</b><small>View consultation fees before booking.</small></div>
+ <div><span>⌂</span><b>Choose your care</b><small>Request online or home-visit services.</small></div>
+</section>
+<section id="doctors" class="section-head"><div><p class="eyebrow">OUR DOCTORS</p><h2>Find the right doctor</h2></div><span class="muted">{{ doctors|length }} doctor(s) listed</span></section>
+<form class="filters" method="get">
+ <input name="search" placeholder="Search doctor, speciality or city" value="{{ search }}">
+ <select name="specialty"><option value="">All specialities</option>{% for s in specialties %}<option value="{{ s }}" {% if selected==s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+ <button class="button" type="submit">Search</button><a class="clear" href="{{ url_for('index') }}">Clear</a>
+</form>
+<div class="doctor-grid">
+ {% for d in doctors %}
+ <article class="doctor-card">
+  <div class="doctor-top"><div class="avatar">{{ d.name.split()[1][0] if d.name.split()|length > 1 else 'D' }}</div><span class="available">● Available</span></div>
+  <h3>{{ d.name }}</h3><p class="specialty">{{ d.specialty }}</p><p class="muted">{{ d.qualification }}</p>
+  <div class="doctor-info"><span>📍 {{ d.location }}</span><span>◷ {{ d.availability }}</span></div>
+  <div class="service-tags">{% for service in d.services.split(' and ') %}<span>{{ service }}</span>{% endfor %}</div>
+  <div class="card-bottom"><div><small>Consultation fee</small><strong>₹{{ d.fee }}</strong></div><a class="button" href="{{ url_for('book', doctor_id=d.id) }}">Book now</a></div>
+ </article>
+ {% else %}<div class="empty">No doctors match your search. Try another name or speciality.</div>{% endfor %}
+</div>
+{% endblock %}

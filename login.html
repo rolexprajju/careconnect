@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Login | CareConnect{% endblock %}{% block content %}
+<div class="auth-card"><p class="eyebrow">WELCOME BACK</p><h1>Login to CareConnect</h1><p class="muted">Patients, doctors and administrators can sign in here.</p>
+<form method="post" class="booking-form"><label>Email address<input type="email" name="email" required placeholder="you@example.com"></label><label>Password<input type="password" name="password" required></label><button class="button wide">Login</button></form>
+<p class="muted">New patient? <a href="{{ url_for('register') }}">Create an account</a></p>
+<div class="demo-credentials"><b>Demo accounts</b><br>Admin: admin@careconnect.demo / Admin@123<br>Doctor: doctor1@careconnect.demo / Doctor@123</div></div>{% endblock %}

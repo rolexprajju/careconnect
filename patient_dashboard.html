@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Patient Dashboard | CareConnect{% endblock %}{% block content %}
+<p class="eyebrow">PATIENT PORTAL</p><h1>My appointments</h1><p class="muted">Track the requests you have submitted.</p>
+<div class="table-wrap"><table><thead><tr><th>Request</th><th>Doctor</th><th>Date & time</th><th>Service</th><th>Status</th></tr></thead><tbody>
+{% for a in appointments %}<tr><td>#CC{{ "%04d"|format(a.id) }}</td><td>{{ a.doctor_name }}<small>{{ a.specialty }}</small></td><td>{{ a.appointment_date }}<small>{{ a.appointment_time }}</small></td><td>{{ a.service_type }}</td><td><span class="status">{{ a.status }}</span></td></tr>{% else %}<tr><td colspan="5" class="empty">You have not requested an appointment yet. <a href="{{ url_for('index') }}">Find a doctor</a>.</td></tr>{% endfor %}
+</tbody></table></div>{% endblock %}

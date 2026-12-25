@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Book Appointment | CareConnect{% endblock %}{% block content %}
+<a class="back" href="{{ url_for('index') }}">← Back to doctors</a><div class="form-layout"><section class="form-main">
+<p class="eyebrow">APPOINTMENT REQUEST</p><h1>Book your consultation</h1><p class="muted">Patient login is required to submit a request.</p>
+<form method="post" class="booking-form"><h3>Patient details</h3>
+<label>Patient full name *<input name="patient_name" required value="{{ data.get('patient_name','') }}"></label>
+<div class="two-col"><label>Age *<input type="number" min="0" max="120" name="age" required value="{{ data.get('age','') }}"></label><label>Phone number *<input name="phone" required value="{{ data.get('phone','') }}"></label></div>
+<label>Email address<input type="email" name="email" value="{{ data.get('email','') }}"></label><hr><h3>Appointment details</h3>
+<div class="two-col"><label>Preferred date *<input type="date" name="appointment_date" required value="{{ data.get('appointment_date','') }}"></label><label>Preferred time *<input type="time" name="appointment_time" required value="{{ data.get('appointment_time','') }}"></label></div>
+<label>Consultation type *<select name="service_type" id="serviceType" required><option value="">Choose service</option><option {% if data.get('service_type')=='Online consultation' %}selected{% endif %}>Online consultation</option><option {% if data.get('service_type')=='Home visit' %}selected{% endif %}>Home visit</option></select></label>
+<label id="addressField">Home visit address<input name="address" value="{{ data.get('address','') }}"></label>
+<label>Brief reason for appointment<textarea name="symptoms" rows="3">{{ data.get('symptoms','') }}</textarea></label>
+<button class="button wide" type="submit">Submit appointment request</button></form></section>
+<aside class="summary-card"><div class="avatar large">{{ doctor.name.split()[1][0] }}</div><h3>{{ doctor.name }}</h3><p class="specialty">{{ doctor.specialty }}</p><p class="muted">{{ doctor.qualification }}</p><hr><div class="summary-row"><span>Consultation fee</span><b>₹{{ doctor.fee }}</b></div><div class="summary-row"><span>Location</span><b>{{ doctor.location }}</b></div><p class="fine">This creates an appointment request. The doctor must approve it before it is confirmed.</p></aside></div>
+<script>const s=document.getElementById('serviceType'),a=document.getElementById('addressField');function u(){a.style.display=s.value==='Home visit'?'grid':'none'}s.addEventListener('change',u);u();</script>{% endblock %}
